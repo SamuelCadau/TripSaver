@@ -1,0 +1,48 @@
+@import "navbar";
+@import "colors";
+@import "fonts";
+@import 'banner';
+@import 'search';
+@import 'modalPax';
+@import 'homeCardTravelExample';
+@import 'flightResults';
+@import 'mapbox-gl/dist/mapbox-gl.css';
+@import 'hotelsList.scss';
+@import 'resto.scss';
+
+body {
+  margin: 0;
+  font-family: Helvetica, serif;
+  overflow-x: hidden;
+}
+.cards-container {
+  width: 80%;
+  min-height: 600px;
+  margin: auto;
+  padding-bottom: 40px;
+
+  &--card {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-column-gap: 20px;
+    grid-row-gap: 20px;
+
+    @media screen and (max-width: 1000px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media screen and (max-width: 500px) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+}
+#error-page {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.display-none {
+  display: none;
+}

@@ -1,0 +1,5 @@
+# Generated lockfiles contain base64 strings that trigger keyword scans
+front-main/pnpm-lock.yaml
+front-main/package-lock.json
+back-main/pnpm-lock.yaml
+back-main/package-lock.json

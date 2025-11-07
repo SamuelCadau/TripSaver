@@ -1,0 +1,55 @@
+stages:
+  - build
+  - test
+  - notify
+
+image: node:latest
+
+build:
+  stage: build
+  script:
+    - npm install
+  cache:
+    paths:
+      - node_modules/
+  artifacts:
+    expire_in: 1 days
+    when: on_success
+    paths:
+      - node_modules/
+
+test:
+  stage: test
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+  dependencies:
+    - build
+  script:
+    - npm run test
+  artifacts:
+    paths:
+      - ./build
+
+send_email:
+    stage: notify
+    when: on_failure
+    script:
+      - |
+        curl --request POST \
+        --url https://api.sendgrid.com/v3/mail/send \
+        --header "Authorization: Bearer $SENDGRID_API_KEY" \
+        --header 'Content-Type: application/json' \
+        --data '{"personalizations": [{"to": [{"email": "serge.serci@hotmail.fr"}]}],"from": {"email": "serge.serci@hotmail.fr"},"subject": "Gitlab Pipeline failed","content": [{"type": "text/plain", "value": "ça a fail mothafucka"}]}'
+
+#email_success:
+#    stage: notify
+#    when: on_success
+#    dependencies:
+#      - build
+#    script:
+#      - |
+#        curl --request POST \
+#        --url https://api.sendgrid.com/v3/mail/send \
+#        --header "Authorization: Bearer $SENDGRID_API_KEY" \
+#        --header 'Content-Type: application/json' \
+#        --data '{"personalizations": [{"to": [{"email": "serge.serci@hotmail.fr"}]}],"from": {"email": "serge.serci@hotmail.fr"},"subject": "Fonctionado","content": [{"type": "text/plain", "value": "Eh mercé l'artifact"}]}'
+#

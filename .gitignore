@@ -1,0 +1,34 @@
+# Node / package managers
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Builds & coverage
+dist/
+build/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+!.vscode/settings.json
+
+# Test artifacts
+*.lcov
+
+# internal notes (not for public repo)
+.agent/
+HANDOFF.md
+AGENTS.md
+agents.md

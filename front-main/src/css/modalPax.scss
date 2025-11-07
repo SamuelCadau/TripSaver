@@ -1,0 +1,35 @@
+.dropdown-content {
+  background-color: #FFFFFF;
+  width: 258px;
+  height: 100px;
+  position: absolute;
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.adult-block {
+  display: flex;
+  justify-content: space-evenly;
+
+
+  &__count {
+    display: flex;
+  }
+}
+
+.children-block {
+  display: flex;
+  justify-content: space-evenly;
+
+
+  &__count {
+    display: flex;
+  }
+}
+.count-pax-button {
+  background: none;
+  border: none;
+  padding: 0 30px;
+}

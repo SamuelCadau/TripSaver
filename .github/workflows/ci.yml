@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master", "develop", "release/**", "feature/**", "*" ]
+  pull_request:
+    branches: ["*"]
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  quality:
+    name: Lint, test, and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+          cache-dependency-path: |
+            front-main/pnpm-lock.yaml
+            back-main/pnpm-lock.yaml
+
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            front-main/node_modules
+            back-main/node_modules
+          key: ${{ runner.os }}-${{ env.NODE_VERSION }}-${{ hashFiles('front-main/pnpm-lock.yaml', 'back-main/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ env.NODE_VERSION }}-
+
+      - name: Install front-end dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: front-main
+
+      - name: Install back-end dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: back-main
+
+      - name: Lint front-end
+        run: pnpm run lint
+        working-directory: front-main
+
+      - name: Lint back-end
+        run: pnpm run lint
+        working-directory: back-main
+
+      - name: Typecheck front-end
+        run: pnpm run typecheck
+        working-directory: front-main
+
+      - name: Typecheck back-end
+        run: pnpm run typecheck
+        working-directory: back-main
+
+      - name: Test front-end
+        run: pnpm run test:ci
+        working-directory: front-main
+
+      - name: Test back-end
+        run: pnpm run test:ci
+        working-directory: back-main
+
+      - name: Build front-end
+        run: pnpm run build
+        working-directory: front-main

@@ -1,0 +1,123 @@
+.load-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+.flight {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+
+  &__results {
+    width: 90%;
+    height: 180px;
+    background-color: #FFF;
+    box-shadow: 0 0 2px rgba(19, 26, 31, 0.12), 0 2px 4px rgba(19, 26, 31, 0.22);
+    border-radius: 8px;
+    margin: 20px 0;
+    display: flex;
+  }
+
+  &__details {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+
+    &--departure {
+      width: 90%;
+      height: 50px;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+    }
+
+    &--return {
+      width: 90%;
+      height: 50px;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+    }
+
+    &--way {
+      display: flex;
+      align-items: center;
+    }
+
+    &--arrow {
+      height: 1px;
+      width: 50px;
+      background-color: #34466A;
+    }
+
+    &--dotArrow {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      border: #34466A solid 2px;
+
+      &--left {
+        margin-left: 10px
+      }
+
+      &--right {
+        margin-right: 10px
+      }
+    }
+  }
+
+  &__prices {
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-direction: column;
+
+    &__button {
+      width: 80%;
+      height: 40px;
+      background-color: #34466A;
+      color: #FFFFFF;
+      border-radius: 4px;
+      border: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    &__amount {
+      width: 80%;
+      height: 40px;
+      background-color: #F5F5F5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+}
+
+.flight__message {
+  text-align: center;
+  margin: 60px auto;
+  font-size: 18px;
+  color: #34466A;
+  width: 80%;
+
+  &--error {
+    color: #d9534f;
+  }
+}
+
+.separator{
+  width: 1px;
+  height: 75%;
+  background-color: #34466A;
+  margin: 20px 0;
+}

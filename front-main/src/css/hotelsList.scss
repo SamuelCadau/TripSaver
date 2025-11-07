@@ -1,0 +1,94 @@
+.map-container {
+  height: 100vh;
+  width: 50%;
+  position: fixed;
+  top: 60px;
+  right: 0;
+}
+
+.map-container--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: #f4f6fb;
+  color: #34466A;
+  line-height: 1.6;
+}
+
+.item {
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  text-decoration: none;
+  width: 90%;
+  margin: 10px 0;
+  padding: 10px;
+  position: relative;
+  display: flex;
+
+  &__title {
+    font-size: 12px;
+  }
+
+  &__button {
+    border-radius: 8px;
+    background-color: #34466A;
+    color: #FFFFFF;
+    width: 120px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+
+    &__text {
+      color: white;
+      text-decoration: none;
+    }
+  }
+}
+
+.listResult{
+  width: 50%;
+
+  &__title {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__message {
+    text-align: center;
+    margin: 20px auto;
+    font-size: 18px;
+    color: #34466A;
+    width: 80%;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    list-style: none;
+  }
+}
+
+.mapboxgl-popup {
+  max-width: 200px;
+}
+
+.mapboxgl-popup-content {
+  text-align: center;
+  font-family: "Open Sans", sans-serif;
+}
+
+.hotel__card__img {
+  padding: 0;
+  width: 20%;
+  margin-right: 20px;
+}

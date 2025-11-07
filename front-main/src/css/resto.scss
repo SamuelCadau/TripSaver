@@ -1,0 +1,39 @@
+.resto__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  width: 45%;
+}
+
+.resto__card__img {
+  height: 80px;
+  width: 120px;
+  margin-right: 20px;
+}
+
+.resto__message {
+  margin: 40px 20px;
+  font-size: 18px;
+  color: #34466A;
+
+  &--error {
+    color: #d9534f;
+  }
+}
+
+.resto__actions {
+  margin: 20px;
+  display: flex;
+  justify-content: center;
+
+  &__button {
+    border-radius: 8px;
+    background-color: #34466A;
+    color: #FFFFFF;
+    padding: 12px 24px;
+    text-decoration: none;
+  }
+}

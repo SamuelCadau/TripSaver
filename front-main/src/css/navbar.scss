@@ -1,0 +1,38 @@
+@import "colors";
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  background-color: $mainBlue;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 60px;
+  z-index: 10;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  &__logo {
+    top: 50%;
+    width: 50px;
+    height: 50px;
+  }
+
+  &__main-title {
+    margin-left: 10px;
+    font-family: Lato, Helvetica, serif;
+    font-style: italic;
+    color: #FFFFFF;
+  }
+
+  &__account-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
